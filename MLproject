@@ -1,0 +1,25 @@
+name: churn-detection
+# python_env: python_env.yaml
+
+conda_env: conda.yaml
+
+entry_points:
+
+  forest:
+    parameters:
+      n: {type: int, default: 350}
+      d: {type: int, default: 15}
+    command: "python forest.py -n {n} -d {d}"
+
+  logistic:
+    parameters:
+      c: {type: float, default: 2.5}
+      p: {type: str, default: None}
+    command: "python logistic.py -c {c} -p {p}"
+
+  xgb:
+    command: "python XGB.py -n {n_estimators} -d {max_depth} -lr {learning_rate}"
+    parameters:
+      n_estimators: {type: int, default: 350}
+      learning_rate: {type: float, default: 0.1}
+      max_depth: {type: int, default: 15}

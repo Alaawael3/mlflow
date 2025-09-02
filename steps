@@ -1,0 +1,6 @@
+1- build the model and make the python file accepts the parameters that mlflow will track
+2- mlflow ui
+3- make file named MLproject put all scripts on it so you can package the project and any one can run it 
+4- make conda.yaml file and put in it the enviroment should build for running the project
+5- you can track each script after writing it in MLproject by running this "mlflow run . --experiment-name churn-detection -e forest -P n=400 -P d=20 --env-manager=local" for randomforest--> Tells MLflow to run the project located in the current folder (.).
+6- 
